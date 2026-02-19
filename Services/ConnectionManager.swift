@@ -241,7 +241,8 @@ final class ConnectionManager {
 
         case .cancelled:
             print("[DEBUG] Connection cancelled")
-            self.state = .disconnected
+            // Treat cancelled as a failure - could be due to peer reset or sleep/wake
+            handleConnectionFailure(error: NSError(domain: "ConnectionManager", code: -3, userInfo: [NSLocalizedDescriptionKey: "Connection cancelled"]))
 
         case .waiting(let error):
             print("[DEBUG] Connection waiting: \(error)")
